@@ -25,6 +25,12 @@ def main():
     # retire tout script ajouté par la plateforme et les balises meta http-equiv / base
     html = re.sub(r"<script(?![^>]*\bdata-app\b)[^>]*>.*?</script>", "", html, flags=re.S | re.I)
     html = re.sub(r"<meta[^>]*http-equiv[^>]*>|<base[^>]*>", "", html, flags=re.I)
+    # icône de l'appli publique (fichiers à la racine du dépôt)
+    icons = ('<link rel="icon" href="icon.svg" type="image/svg+xml">'
+             '<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">'
+             '<link rel="apple-touch-icon" href="apple-touch-icon.png">')
+    html = re.sub(r"<link[^>]*rel=[\"']?(?:shortcut )?(?:icon|apple-touch-icon)[^>]*>", "", html, flags=re.I)
+    html = html.replace("</title>", "</title>\n" + icons, 1) if "</title>" in html else icons + html
     data = {k: load(os.path.join(snap, k)) for k in ("avis", "ajouts", "suivi", "medias")}
     body = json.dumps(data, ensure_ascii=False, sort_keys=True)
     # compare avec la version précédente (hors date) pour éviter les commits inutiles
