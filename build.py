@@ -26,11 +26,14 @@ def main():
     html = re.sub(r"<script(?![^>]*\bdata-app\b)[^>]*>.*?</script>", "", html, flags=re.S | re.I)
     html = re.sub(r"<meta[^>]*http-equiv[^>]*>|<base[^>]*>", "", html, flags=re.I)
     # icône de l'appli publique (fichiers à la racine du dépôt)
-    icons = ('<link rel="icon" href="icon.svg" type="image/svg+xml">'
-             '<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">'
-             '<link rel="apple-touch-icon" href="apple-touch-icon.png">')
+    # (dans le <head> : Safari iOS ignore apple-touch-icon placé dans le <body>)
+    icons = ('<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">'
+             '<link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">'
+             '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">'
+             '<meta name="apple-mobile-web-app-title" content="My Bookshelf">')
     html = re.sub(r"<link[^>]*rel=[\"']?(?:shortcut )?(?:icon|apple-touch-icon)[^>]*>", "", html, flags=re.I)
-    html = html.replace("</title>", "</title>\n" + icons, 1) if "</title>" in html else icons + html
+    m = re.search(r"</head>", html, flags=re.I)
+    html = html[:m.start()] + icons + html[m.start():] if m else icons + html
     data = {k: load(os.path.join(snap, k)) for k in ("avis", "ajouts", "suivi", "medias")}
     body = json.dumps(data, ensure_ascii=False, sort_keys=True)
     # compare avec la version précédente (hors date) pour éviter les commits inutiles
