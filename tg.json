@@ -1,0 +1,36 @@
+{
+ "recs": [
+  {
+   "t": "L'énigme de Turnglass / Gareth Rubin ; traduit de l'anglais par Michael Belano",
+   "isbn": [
+    "9782264085115"
+   ],
+   "pub": "10-18 (Paris)",
+   "date": "2025"
+  },
+  {
+   "t": "L'énigme de Turnglass / Gareth Rubin ; traduit de l'anglais (États-Unis) par Michael Belano",
+   "isbn": [
+    "9782264083357"
+   ],
+   "pub": "10-18 (Paris)",
+   "date": "2024"
+  }
+ ],
+ "log": [
+  {
+   "i": "9782264085115",
+   "pub": "10-18 (Paris)",
+   "s": 200,
+   "t": "image/jpeg",
+   "len": 67092
+  },
+  {
+   "i": "9782264083357",
+   "pub": "10-18 (Paris)",
+   "s": 200,
+   "t": "image/jpeg",
+   "len": 76461
+  }
+ ]
+}
